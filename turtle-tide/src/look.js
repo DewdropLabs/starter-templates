@@ -1,23 +1,25 @@
 // Stained glass by night: the style prompt, the sky, the light, the glass and the lead, the palette and the forest's words.
 export const PROMPT = 'style: Stained glass mosaic with vibrant backlit illumination. A kelp forest under the sea at night, eye-level view.';
 export const BACKGROUND = '#0c2a6a';
+export const BACKGROUND_NITS = 0.064;   // how bright the background shows: its colour times this, in nits
 export const BACKGROUND_WORDS = 'deep sapphire-blue night sea';
 // Deep navy at the edges, as in a window's dark frame: a layer over the page, under the HUD.
 export const VIGNETTE = 'radial-gradient(ellipse 72% 74% at 50% 52%, rgba(0,0,0,0) 32%, rgba(4,10,32,0.6) 66%, rgba(2,6,22,0.94) 100%)';
 
-// The light: the glass glows by itself, so the rest is low. A faint cool
-// light from the surface overhead, a faint sky, and the exposure fixed so
-// the night stays dark (renderer.exposure).
+// The light, in real units: the glass glows by itself, so the rest is low.
+// Full moonlight from the surface overhead (lux), a night sky (nits), and
+// the exposure fixed, in EV100, so the night stays dark (renderer.exposure).
 export const LIGHT = {
-  moon: { color: '#a8dcff', intensity: 0.5, angle: 0.05, glow: 6 },   // glow: the moon's own pane, in the surface
-  sky: { color: '#3a64c8', ground: '#0e1c44', intensity: 0.2 },
-  exposure: { ev: 0, strength: 0, shadowContrast: 1.1, highlightContrast: 0.7, localShadows: 1, localHighlights: 0.2 },
+  moon: { color: '#a8dcff', intensity: 0.1, angle: 0.05, glow: 0.4 },   // glow: the moon's own pane, in the surface (nits)
+  sky: { color: '#3a64c8', ground: '#0e1c44', intensity: 0.013 },
+  exposure: { ev: -4.5, shadowContrast: 1.1, highlightContrast: 0.7, localShadowsEv: 0, localHighlightsEv: 2 },
 };
 
-// Glass glows in its own colour (`glow`: its emissiveIntensity), polished;
-// lead is dull dark metal. Spread into mesh() (core/look.js): mesh(g, hex, words, { ...GLASS }).
-export const GLASS = { glow: 0.85, roughness: 0.2 };
-export const DIM_GLASS = { glow: 0.6, roughness: 0.3 };   // the floor, the rocks, the manta: deep blues
+// Glass glows in its own colour (`glow`: its emissiveIntensity, in nits),
+// polished; lead is dull dark metal. Spread into mesh() (core/look.js): mesh(g, hex, words, { ...GLASS }).
+export const GLASS = { glow: 0.055, roughness: 0.2 };
+export const DIM_GLASS = { glow: 0.04, roughness: 0.3 };   // the floor, the rocks, the manta: deep blues
+export const BRIGHT_GLASS = 0.13;                          // the motes and the flying shards' glow
 export const LEAD = { roughness: 0.55, metalness: 0.5 };
 
 // Each kelp clump picks three of KELP and each tuft of grass one of GRASS

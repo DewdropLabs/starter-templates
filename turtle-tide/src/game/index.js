@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { sfx } from '../core/audio.js';
 import { clamp, dampVec } from '../core/util.js';
-import { PROMPT, BACKGROUND, BACKGROUND_WORDS, VIGNETTE, LIGHT } from '../look.js';
+import { PROMPT, BACKGROUND, BACKGROUND_NITS, BACKGROUND_WORDS, VIGNETTE, LIGHT } from '../look.js';
 import { Water } from './water.js';
 import { Garden } from './garden.js';
 import { Turtle } from './turtle.js';
@@ -34,7 +34,7 @@ document.body.appendChild(Object.assign(document.createElement('div'), { style: 
 // Builds the swim into `root`; end() starts a new one.
 export function create({ root, scene, camera, renderer, input, hud, end }) {
   renderer.prompt = PROMPT;
-  scene.background = new THREE.Color(BACKGROUND);
+  scene.background = new THREE.Color(BACKGROUND).multiplyScalar(BACKGROUND_NITS);
   renderer.backgroundDescription = BACKGROUND_WORDS;
   // A faint sky (the moonlight is the surface's: garden.js), and the night kept dark.
   root.add(new THREE.HemisphereLight(LIGHT.sky.color, LIGHT.sky.ground, LIGHT.sky.intensity));

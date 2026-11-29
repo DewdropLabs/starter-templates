@@ -9,7 +9,7 @@
 //   item.position = p                 // judge it from p instead of its own place (kept up to date by the caller)
 //   water.frame(camera.position)      // each rendered frame, after the camera
 import * as THREE from 'three';
-import { BACKGROUND } from '../look.js';
+import { BACKGROUND, BACKGROUND_NITS } from '../look.js';
 import { clamp } from '../core/util.js';
 
 const FAR = { from: 22, to: 32 };
@@ -34,7 +34,7 @@ export class Water {
       // (Lit, it turns black; glowing, the colour of the sea, as bright as the background shows.)
       m.color.copy(it.color).lerp(BLACK, k);
       m.emissive.copy(it.glow ? it.emissive : SEA).lerp(SEA, k);
-      m.emissiveIntensity = it.glow ? it.glow + (1 - it.glow) * k : k;
+      m.emissiveIntensity = it.glow ? it.glow + (BACKGROUND_NITS - it.glow) * k : BACKGROUND_NITS * k;
     }
   }
 }
