@@ -51,25 +51,30 @@ cliff-top fortress at dusk, viewed from a low angle over the shoulder.
 - **at dusk**: the hour, which the low sun and the violet sky repeat.
 - **viewed from a low angle over the shoulder**: what the lock-on camera shows.
 
-The background: `#e9d3ad`, described as "smoky dusk sky with distant ash
+The background: `#e9d3ad` at 6,000 nits (`SKY_NITS`: the colour times it, a
+bright dusk sky), described as "smoky dusk sky with distant ash
 clouds". It comes out as hatched smoke on cream paper. The far peaks are real
 cones 260–420 m out.
 
 ## Light
 
-Set in `LIGHT` in `src/look.js`, added in `game/index.js`:
+Set in `LIGHT` in `src/look.js`, added in `game/index.js`. Every light is as
+bright as its real counterpart, and the exposure is Dewdrop's own, which
+adapts to it.
 
-- **A warm, low sun** (`#ffb36e`, a `DirectionalLight` about 17° up) from over
-  the knight's left shoulder where he starts, so the dragon's chest and head
-  are lit from the side and the columns throw long shadows across the floor.
-  `userData.angle` 0.03 softens the shadow edges.
-- **A violet sky** (`HemisphereLight`, `#8f7ed8` over `#a8907a`) at half the
-  sun: the shaded sides go cool and violet, the lit ones warm. Cream stone
-  in the warm sun can pass for wood, so its words say limestone.
+- **A warm, low sun** (`#ffb36e` at 20,000 lux, a `DirectionalLight` about
+  17° up) from over the knight's left shoulder where he starts, so the
+  dragon's chest and head are lit from the side and the columns throw long
+  shadows across the floor. `userData.angle` 0.03 softens the shadow edges.
+- **A violet sky** (`HemisphereLight`, `#8f7ed8` over `#a8907a`) at 3,200
+  nits, which leaves shade about a third as bright as a face the sun lights:
+  the shaded sides go cool and violet, the lit ones warm. Cream stone in the
+  warm sun can pass for wood, so its words say limestone.
 - **Fire lights the arena.** Every flame is a glowing mesh, and lights what's
-  round it. While the dragon breathes, a `PointLight` (`#ff8a1a`) rides with
-  the jet and throws orange over the floor and the dragon; the blue torrent at
-  the end has a blue one where it lands.
+  round it, at 5,000 to 7,000 nits (`GLOW` in `src/look.js`). While the
+  dragon breathes, a `PointLight` (`#ff8a1a` at 400,000 candela) rides with
+  the jet and throws orange over the floor and the dragon; the blue torrent
+  at the end has a blue one where it lands.
 - **The breath glows from inside.** As the dragon draws breath its chest,
   belly, throat and the seams between its plates glow orange (`emissive`,
   `setGlow` in `game/dragon.js`), and its eyes glow yellow while it lives.
@@ -152,9 +157,10 @@ crossguard", "blue heater shield with gold sun emblem".
 
 ## Make it yours
 
-1. **The light**: change `LIGHT` in `src/look.js`. Swing the sun round with `from`, or
-   drop it toward the horizon and warm it for a sunset; turn both down and fix
-   `renderer.exposure` for a night fight lit by the fire alone
+1. **The light**: change `LIGHT` in `src/look.js`, in real units. Swing the sun
+   round with `from`, or drop it toward the horizon and warm it for a sunset;
+   take the sun away and the sky under 0.01 nits, and fix `renderer.exposure`
+   with `ev`, for a night fight lit by the fire alone
    (https://alpha.dewdrop.world/docs/lighting).
 2. **The medium**: change `PROMPT` in `src/look.js`, and `SKY_WORDS` and `SKY` with it.
    The words on things name no medium, so they carry over.

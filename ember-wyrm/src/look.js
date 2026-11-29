@@ -4,18 +4,21 @@
 export const PROMPT = 'style: Colored pencil sketch on textured cream paper with warm dusk light. '
   + 'A ruined cliff-top fortress at dusk, viewed from a low angle over the shoulder.';
 export const SKY = '#e9d3ad';
+export const SKY_NITS = 6000;   // how bright the background is: its colour times this, in nits
 export const SKY_WORDS = 'smoky dusk sky with distant ash clouds';
 
-// The light: a warm sun low in the west, and a violet sky half of it. `from`
-// is the way to the sun from the middle of the arena (the knight starts at
-// +z looking toward -z, so it comes from over his left shoulder); `angle`
-// softens its shadows.
+// The light, in real units: a warm sun low in the west, in lux, and a violet
+// sky in nits that leaves shade about a third as bright as the lit side.
+// `from` is the way to the sun from the middle of the arena (the knight
+// starts at +z looking toward -z, so it comes from over his left shoulder);
+// `angle` softens its shadows.
 export const LIGHT = {
-  sun: { color: '#ffb36e', intensity: 3, from: [-0.8, 0.3, 0.52], angle: 0.03 },
-  sky: { color: '#8f7ed8', ground: '#a8907a', intensity: 1.5 },
-  // The light the fire throws on the floor and the dragon while it burns.
-  fire: { color: '#ff8a1a', intensity: 120, distance: 18 },
-  ice: { color: '#4fc8ff', intensity: 120, distance: 18 },
+  sun: { color: '#ffb36e', intensity: 20000, from: [-0.8, 0.3, 0.52], angle: 0.03 },
+  sky: { color: '#8f7ed8', ground: '#a8907a', intensity: 3200 },
+  // The light the fire throws on the floor and the dragon while it burns, in
+  // candela.
+  fire: { color: '#ff8a1a', intensity: 400000 },
+  ice: { color: '#4fc8ff', intensity: 400000 },
 };
 
 // The palette: everyday colours, mid values so the paper shows through the
@@ -43,8 +46,8 @@ export const STEEL = { color: C.steel, metalness: 1, roughness: 0.4 };
 export const BLADE = { color: C.blade, metalness: 1, roughness: 0.4 };
 export const GOLD = { color: C.gold, metalness: 1, roughness: 0.4 };
 export const glow = (color, intensity) => ({ color: '#000000', emissive: color, emissiveIntensity: intensity });
-// How brightly each glowing thing shines.
-export const GLOW = { flame: 4, core: 6, chest: 3, eye: 2.5, slash: 2, spark: 5, burst: 4 };
+// How brightly each glowing thing shines, in nits.
+export const GLOW = { flame: 5000, core: 7000, chest: 6400, eye: 5300, slash: 2800, spark: 6500, burst: 5000 };
 
 // The ruin's words.
 export const W = {
