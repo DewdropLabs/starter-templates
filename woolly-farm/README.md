@@ -49,21 +49,25 @@ words on each thing, and the style prompt (`PROMPT` in `src/look.js`):
 - **viewed from slightly above and behind**: where the follow camera sits,
   close behind the farmer and a little above it.
 
-The background is `#9ad2f2`, described as *soft blue felt sky backdrop with
+The background is `#9ad2f2` at 16,000 nits (`SKY_NITS`: the colour times
+it, a bright pale backdrop), described as *soft blue felt sky backdrop with
 fluffy white felt clouds*: a stage backdrop, in the same materials. The
 clouds are meshes: stacked white spheres 420–520 m out.
 
 ## Light
 
-`LIGHT` and `addLights()` in `src/look.js`, the
+Every light is as bright as its real counterpart, and the exposure is
+Dewdrop's own, which adapts to it. `LIGHT` and `addLights()` in
+`src/look.js`, the
 [Knitted wool](https://alpha.dewdrop.world/docs/recipes#knitted-wool) recipe:
 
-- **A soft key light**: a warm white `DirectionalLight` (`#fff3e2`,
-  intensity 3) from above, in front and to the left as the camera starts,
-  so faces toward the camera are lit and shadows fall back and to the right.
-  Its `userData.angle` of 0.05 gives the shadows soft edges, like a studio
-  lamp's.
-- **A bright sky light**: a `HemisphereLight` about a third of it, so the
+- **A soft key light**: a warm white `DirectionalLight` (`#fff3e2` at
+  30,000 lux, a bright morning sun's light) from above, in front and to the
+  left as the camera starts, so faces toward the camera are lit and shadows
+  fall back and to the right. Its `userData.angle` of 0.05 gives the shadows
+  soft edges, like a studio lamp's.
+- **A bright sky light**: a `HemisphereLight` at 3,200 nits, which leaves
+  shade about a quarter as bright as a face the key light lights, so the
   shaded sides stay soft and colourful, never black.
 
 ## Colour
@@ -141,12 +145,13 @@ asleep* until it wakes.
 
 ## Make it yours
 
-1. **The light** (`LIGHT` in `src/look.js`): move the key light lower and
-   warmer for an evening, or turn it down and the sky light up for an
-   overcast day. Change the light before the words: the words can't overrule it.
+1. **The light** (`LIGHT` in `src/look.js`), in real units: move the key
+   light lower and warmer for an evening, or turn it down to about 10,000 lux
+   and the sky light up for an overcast day. Change the light before the
+   words: the words can't overrule it.
 2. **The palette** (`C` in `src/look.js`): colour carries more than anything
    but the light.
-3. **The prompt and the sky** (`PROMPT`, `SKY_WORDS`, `C.sky` in
+3. **The prompt and the sky** (`PROMPT`, `SKY_WORDS`, `C.sky`, `SKY_NITS` in
    `src/look.js`): change the medium (wool to clay, felt to paper craft)
    and keep the rest.
 4. **The material words**: search `src/game/` for "knitted wool" and "felt"

@@ -8,6 +8,7 @@ import { mesh } from './core/look.js';
 
 export const PROMPT = 'style: Knitted yarn diorama with soft studio lighting. A cozy farm in the morning, viewed from slightly above and behind.';
 export const SKY_WORDS = 'soft blue felt sky backdrop with fluffy white felt clouds';
+export const SKY_NITS = 16000;   // how bright the background is: C.sky times this, in nits
 
 // The palette (README.md, Colour): everyday colours, a little more saturated
 // than looks right, since knitted wool keeps colours soft.
@@ -37,12 +38,13 @@ export const C = {
   wood: '#a8743e',
 };
 
-// The light: a soft key light from above, in front and to the left as the
-// camera starts, and a bright sky light about a third of it. `angle` is the
-// sun's radius in radians: 0.05 gives soft shadow edges, as studio lamps do.
+// The light, in real units: a soft key light in lux from above, in front and
+// to the left as the camera starts, and a bright sky light in nits that leaves
+// shade about a quarter as bright as the lit side. `angle` is the sun's radius
+// in radians: 0.05 gives soft shadow edges, as studio lamps do.
 export const LIGHT = {
-  sun: { color: '#fff3e2', intensity: 3, position: [9, 14, -7], angle: 0.05 },
-  sky: { color: '#d6ecff', ground: '#e6dcc0', intensity: 1 },
+  sun: { color: '#fff3e2', intensity: 30000, position: [9, 14, -7], angle: 0.05 },
+  sky: { color: '#d6ecff', ground: '#e6dcc0', intensity: 3200 },
 };
 
 export function addLights(parent) {
