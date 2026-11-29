@@ -8,7 +8,7 @@ import { H, WALL_T, LEG1, LEG2, ALCOVE, DOORS, WINDOWS, SIDE_DOOR, DOORWAYS } fr
 import { FLAME_GEO, candleLight } from './props.js';
 import {
   OAK, RUG, PANEL, RAIL, PAPER, CORNICE, CEILING, FRAME, SILL, VELVET, DOOR, DOOR_FRAME, DOUBLE_DOOR, BACK_ROOM,
-  DOOR_LIGHT, FLAME, FLAME_WORDS, WAX, WAX_WORDS, BRASS,
+  DOOR_LIGHT, FLAME, FLAME_NITS, FLAME_WORDS, WAX, WAX_WORDS, BRASS,
 } from '../look.js';
 
 export const LINTEL_FLAME = [0.06, 0.13]; // the lintel candles' flames: width, height (m)
@@ -206,18 +206,18 @@ export function buildHall(root) {
     // that the flame burns clear below the ceiling: LINTEL_FLAME is its size.)
     const z = DOORS.z + (i - 2) * 0.55;
     const wax = add(mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.18, 12), WAX, WAX_WORDS.unlit, { position: [DOORS.x - 0.14, DOORS.height + 0.21, z], roughness: 0.6 }));
-    const flame = glow(FLAME_GEO, FLAME, FLAME_WORDS, { position: [DOORS.x - 0.14, DOORS.height + 0.305, z] });
+    const flame = glow(FLAME_GEO, FLAME, FLAME_WORDS, { position: [DOORS.x - 0.14, DOORS.height + 0.305, z], intensity: FLAME_NITS });
     flame.scale.set(LINTEL_FLAME[0], LINTEL_FLAME[1], LINTEL_FLAME[0]);
     flame.visible = false;
     hall.add(flame);
     const light = candleLight(LINTEL_LIGHT);
-    light.position.set(DOORS.x - 0.35, DOORS.height + 0.3, z);
+    light.position.set(DOORS.x - 0.14, DOORS.height + 0.305 + LINTEL_FLAME[1] * 0.4, z); // (inside the flame)
     hall.add(light);
     lintel.push({ wax, flame, light, k: 0, lit: false });
   }
   const seam = 'thin cracks of faint warm light around the doors';
-  hall.add(glow(box(0.04, 0.025, DOORS.width - 0.1), DOOR_LIGHT, seam, { position: [DOORS.x - 0.02, 0.012, DOORS.z], intensity: 1.5 }));
-  hall.add(glow(box(0.03, DOORS.height - 0.1, 0.025), DOOR_LIGHT, seam, { position: [DOORS.x - 0.02, DOORS.height / 2, DOORS.z], intensity: 1.5 }));
+  hall.add(glow(box(0.04, 0.025, DOORS.width - 0.1), DOOR_LIGHT, seam, { position: [DOORS.x - 0.02, 0.012, DOORS.z], intensity: 0.6 }));
+  hall.add(glow(box(0.03, DOORS.height - 0.1, 0.025), DOOR_LIGHT, seam, { position: [DOORS.x - 0.02, DOORS.height / 2, DOORS.z], intensity: 0.6 }));
 
   add(mesh(box(WALL_T + 0.2, 0.1, DOORS.width), OAK[0], OAK[1], { position: [DOORS.x + WALL_T / 2, -0.05, DOORS.z], roughness: 0.7 }));
   // Behind the double doors, a small bare room; the north leaf is listed

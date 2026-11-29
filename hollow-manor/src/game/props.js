@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mesh, glow, group } from '../core/look.js';
 import { rng } from '../core/util.js';
-import { FLAME, FLAME_WORDS, HELD_FLAME_WORDS, IRON, WAX, WAX_WORDS, GILT, BRASS, STICK, CANDLE } from '../look.js';
+import { FLAME, FLAME_NITS, FLAME_WORDS, HELD_FLAME_WORDS, IRON, WAX, WAX_WORDS, GILT, BRASS, STICK, CANDLE, LIGHT_RADIUS } from '../look.js';
 
 // A candle flame: round below, drawn up to a point, 1 m tall, its base at 0.
 export const FLAME_GEO = new THREE.LatheGeometry(Array.from({ length: 15 }, (_, i) => {
@@ -16,10 +16,13 @@ export const FLAME_GEO = new THREE.LatheGeometry(Array.from({ length: 15 }, (_, 
 
 export const FLAME_SIZE = [0.05, 0.11]; // a candle flame's width and height (m): smaller ones read as unlit candles
 
-// A candle's warm light, off until it's lit (`full`: its strength once lit).
+// A candle's warm light, off until it's lit (`full`: its strength once lit),
+// placed inside its flame so the flame hides the light's ball.
 export function candleLight(full = STICK[1]) {
-  const l = new THREE.PointLight(STICK[0], 0, 6);
+  const l = new THREE.PointLight(STICK[0], 0);
   l.userData.full = full;
+  l.userData.radius = LIGHT_RADIUS;
+  l.visible = false;
   return l;
 }
 
@@ -57,12 +60,12 @@ export function candelabra({ facing = 0 } = {}) {
     const wax = mesh(new THREE.CylinderGeometry(0.027, 0.03, h, 12), WAX, WAX_WORDS.unlit, { position: [x, y + 0.017 + h / 2, 0], roughness: 0.6 });
     root.add(wax);
     const tip = new THREE.Vector3(x, y + 0.02 + h, 0);
-    const flame = glow(FLAME_GEO, FLAME, FLAME_WORDS, { position: tip.toArray() });
+    const flame = glow(FLAME_GEO, FLAME, FLAME_WORDS, { position: tip.toArray(), intensity: FLAME_NITS });
     flame.scale.set(FLAME_SIZE[0], FLAME_SIZE[1], FLAME_SIZE[0]);
     flame.visible = false;
     root.add(flame);
     const light = candleLight();
-    light.position.copy(tip).setY(tip.y + 0.16);
+    light.position.copy(tip).setY(tip.y + FLAME_SIZE[1] * 0.4); // (inside the flame)
     root.add(light);
     return { wax, flame, light, tip, lit: false, k: 0 };
   });
@@ -93,7 +96,7 @@ export function portrait({ seed = 1, follows = false } = {}) {
   let eyes = null;
   if (follows) {
     eyes = [-1, 1].map((s) => {
-      const e = glow(new THREE.SphereGeometry(1, 10, 8), '#d4f0c4', 'faintly glowing pale green painted eyes, watching', { position: [s * 0.055, Hh * 0.2, 0.05], scale: [0.026, 0.014, 0.008], intensity: 1.5 });
+      const e = glow(new THREE.SphereGeometry(1, 10, 8), '#d4f0c4', 'faintly glowing pale green painted eyes, watching', { position: [s * 0.055, Hh * 0.2, 0.05], scale: [0.026, 0.014, 0.008], intensity: 1.2 });
       e.visible = false;
       e.userData.home = e.position.clone();
       frame.add(e);
@@ -189,11 +192,13 @@ export function heldCandle() {
   hand.add(leather(new THREE.CylinderGeometry(0.047, 0.054, 0.1, 14), { position: [0.04, -0.205, 0.04], rotation: [0.3, 0, -0.25] }));
   root.add(mesh(new THREE.CylinderGeometry(0.066, 0.08, 0.3, 14), '#1a171e', 'black wool coat sleeve', { position: [0.09, -0.38, 0.1], rotation: [0.3, 0, -0.25] }));
 
-  const flame = glow(FLAME_GEO, FLAME, HELD_FLAME_WORDS, { position: [0, 0.135, 0] });
+  const flame = glow(FLAME_GEO, FLAME, HELD_FLAME_WORDS, { position: [0, 0.135, 0], intensity: FLAME_NITS });
   flame.scale.set(FLAME_SIZE[0], FLAME_SIZE[1], FLAME_SIZE[0]);
   root.add(flame);
-  const light = new THREE.PointLight(CANDLE[0], 0, 0);
-  light.position.set(0, 0.135 + FLAME_SIZE[1] + 0.06, 0);
+  const light = new THREE.PointLight(CANDLE[0], 0);
+  light.position.set(0, 0.135 + FLAME_SIZE[1] * 0.4, 0); // (inside the flame)
+  light.userData.radius = LIGHT_RADIUS;
+  light.visible = false;
   root.add(light);
   return { root, flame, wax, light };
 }

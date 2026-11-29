@@ -14,7 +14,7 @@ import { Ghost } from './ghost.js';
 import { Frights } from './frights.js';
 import { Shade } from './shade.js';
 import {
-  PROMPT, PROMPT_DOOR, SKY, SKY_WORDS, EXPOSURE, MOON, CANDLE, ROOM, ROOM_GLOW, WAX_WORDS,
+  PROMPT, PROMPT_DOOR, SKY, SKY_WORDS, EXPOSURE, MOON, CANDLE, ROOM, ROOM_GLOW, ROOM_GLOW_NITS, WAX_WORDS,
 } from '../look.js';
 
 const WALK = 1.55;           // m/s: a careful creep (the hall takes about 20 s)
@@ -85,7 +85,8 @@ export function create(game) {
   const hall = buildHall(root);
   // The warm room behind the door that opens at the end: a lamp in it (and its
   // walls glow), whose light spills out through the gap.
-  const spill = new THREE.PointLight(ROOM[0], 0, 8);
+  const spill = new THREE.PointLight(ROOM[0], 0);
+  spill.visible = false;
   root.add(spill);
 
   const obstacles = []; // circles the player walks round: { x, z, r }
@@ -213,6 +214,7 @@ export function create(game) {
     k.lit = on;
     k.flame.visible = on;
     k.wax.userData.description = on ? WAX_WORDS.lit : WAX_WORDS.out;
+    k.light.visible = on;
     if (!on) { k.k = 0; k.light.intensity = 0; }
   }
 
@@ -461,6 +463,7 @@ export function create(game) {
       hand.flame.visible = lit > 0.02;
       hand.flame.scale.set(fw * Math.min(1, lit) * (2 - flick), fh * lit * flick, fw * Math.min(1, lit) * (2 - flick));
       hand.flame.rotation.z = Math.sin(t * 2.3) * 0.08 - Math.min(speedK, 2.5) * 0.12;
+      hand.light.visible = hand.flame.visible;
       hand.light.intensity = CANDLE[1] * Math.min(lit, 1.6) * flick;
       for (const c of cands) {
         for (const k of c.candles) {
@@ -490,8 +493,9 @@ export function create(game) {
         const k = ease.outBack(clamp(door.k / 0.45), 1.6);
         door.swing.rotation.y = door.open * AJAR * k;
         const on = clamp(door.k / 0.35);
+        spill.visible = true;
         spill.intensity = ROOM[1] * on;
-        door.room.material.emissiveIntensity = 0.6 * on;
+        door.room.material.emissiveIntensity = ROOM_GLOW_NITS * on;
       }
 
       ghost.frame(dt, t);

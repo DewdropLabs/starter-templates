@@ -3,7 +3,7 @@
 //
 //   const rock = mesh(new THREE.BoxGeometry(1, 1, 1), '#8a8a8a', 'mossy grey stone block');
 //   const knob = mesh(knobGeometry, '#8a6a2a', null, { metal: true });
-//   const flame = glow(flameGeometry, '#ffa838', 'small bright orange candle flame');
+//   const flame = glow(flameGeometry, '#ffa838', 'small bright orange candle flame', { intensity: 400 });
 //   const chair = group('old armchair under dust sheet'); chair.add(seat, back);
 import * as THREE from 'three';
 
@@ -22,12 +22,12 @@ export function mesh(geometry, color, description, { position, rotation, scale, 
   return m;
 }
 
-// Something that gives light: black, glowing its colour times `intensity`.
-// It lights what's near it.
+// Something that gives light: black, glowing its colour times `intensity`
+// (nits). It lights what's near it.
 export function glow(geometry, color, description, o = {}) {
   const m = mesh(geometry, '#000000', description, o);
   m.material.emissive.set(color);
-  m.material.emissiveIntensity = o.intensity ?? 8;
+  m.material.emissiveIntensity = o.intensity ?? 1;
   return m;
 }
 

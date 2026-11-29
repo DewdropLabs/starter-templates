@@ -114,9 +114,12 @@ export class Ghost {
       this.body.add(arm);
       this.arms.push(arm);
     }
-    // A faint cold light low in front of it, catching the face in the hood from below.
-    this.chill = new THREE.PointLight(GHOST_CHILL[0], 0, 4);
+    // A faint cold light low in front of it, catching the face in the hood from
+    // below: a point with no ball (radius 0), so nothing glows in the air.
+    this.chill = new THREE.PointLight(GHOST_CHILL[0], 0);
     this.chill.position.set(0, 1.1, 0.6);
+    this.chill.userData.radius = 0;
+    this.chill.visible = false;
     this.body.add(this.chill);
   }
 
@@ -344,6 +347,7 @@ export class Ghost {
     for (const [i, arm] of this.arms.entries()) arm.rotation.x = -0.35 + Math.sin(t * 1.4 + i * 1.3) * 0.1 - this.reach * 0.7;
     // (Faint, it sinks toward the black of the hall rather than glowing.)
     for (const { m, base, lo } of this.tinted) m.material.color.copy(base).multiplyScalar(lerp(lo, 1, this.vis));
+    this.chill.visible = this.vis > 0;
     this.chill.intensity = GHOST_CHILL[1] * this.vis;
   }
 }
