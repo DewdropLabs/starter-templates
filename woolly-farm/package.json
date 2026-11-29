@@ -11,8 +11,8 @@
     "three-mesh-bvh": "0.9.15"
   },
   "devDependencies": {
-    "dewctl": "^0.11.0",
-    "dewdrop-sdk": "^0.10.0",
+    "dewctl": "^0.13.0",
+    "dewdrop-sdk": "^0.12.0",
     "vite": "^8"
   }
 }
