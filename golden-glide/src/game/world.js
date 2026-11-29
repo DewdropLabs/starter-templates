@@ -296,7 +296,7 @@ export function buildCountryside(root) {
         const px = cx + Math.cos(a) * spread * size * r.range(0.6, 1), pz = cz + Math.sin(a) * spread * size * 0.45;
         // (Their sunlit side faces away from the camera: a faint glow keeps the side it sees white, not storm grey.)
         const sph = mesh(new THREE.SphereGeometry(1, 16, 12), '#f4f2ee', undefined,
-          { position: [px, y * size, pz], scale: [rad * size * r.range(0.85, 1.15), rad * size * (layer === 0 ? 0.6 : 0.9), rad * size], glow: ['#ffe8d0', 2.4] });
+          { position: [px, y * size, pz], scale: [rad * size * r.range(0.85, 1.15), rad * size * (layer === 0 ? 0.6 : 0.9), rad * size], glow: ['#ffe8d0', 800] });
         clouds.add(sph);
       }
     }
@@ -426,7 +426,7 @@ function cottage() {
   // The front (+z here) faces the camera at the end: a door and a lit window.
   g.add(mesh(new THREE.BoxGeometry(1.1, 2.1, 0.2), '#5a3e2a', 'dark wooden cottage front door', { position: [-1.9, 1.05, 2.8] }));
   // (It glows, and lights the sill and the grass in front of it.)
-  g.add(mesh(new THREE.BoxGeometry(1.7, 1.3, 0.15), '#ffd9a0', 'warm glowing lit cottage window', { position: [1.3, 2.3, 2.8], glow: ['#ffb45a', 2.5] }));
+  g.add(mesh(new THREE.BoxGeometry(1.7, 1.3, 0.15), '#ffd9a0', 'warm glowing lit cottage window', { position: [1.3, 2.3, 2.8], glow: ['#ffb45a', 8000] }));
   const frame = 'dark wooden cottage window frame';
   g.add(mesh(new THREE.BoxGeometry(1.95, 0.16, 0.3), '#5a3e2a', frame, { position: [1.3, 1.6, 2.86] }));
   g.add(mesh(new THREE.BoxGeometry(0.12, 1.3, 0.24), '#5a3e2a', frame, { position: [1.3, 2.3, 2.86] }));
