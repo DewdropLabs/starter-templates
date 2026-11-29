@@ -11,7 +11,7 @@ import { C, W, LEAD as LEADED } from '../look.js';
 
 const SIDES = 7;
 const SIZE = 1.6;
-const GLOW = 1.6;   // its panes' emissiveIntensity: brighter than the forest
+const GLOW = 0.1;   // its panes' emissiveIntensity (nits): brighter than the forest
 const LEAD = 0.035, PROUD = 0.01;   // m of lead round each pane; m it stands off the face
 const TENTACLES = { n: 5, segs: 6, len: 1.5, width: 0.08 };
 // Swimming: each squeeze pushes `thrust` m/s² along the bell; it sinks at

@@ -52,8 +52,8 @@ export class Damage {
     this.flames = FLAMES.map(([x, y, z, size], i) => {
       const g = new THREE.Group();
       g.position.set(x, y, z);
-      g.add(mesh(cone, '#ff6a12', undefined, { glow: ['#ff6a12', 3] }));
-      g.add(mesh(cone, '#ffc21c', 'bright yellow hearts of small flames', { scale: [0.55, 0.7, 0.55], position: [0, 0.05, 0.08], glow: ['#ffc21c', 3] }));
+      g.add(mesh(cone, '#ff6a12', undefined, { glow: ['#ff6a12', 10000] }));
+      g.add(mesh(cone, '#ffc21c', 'bright yellow hearts of small flames', { scale: [0.55, 0.7, 0.55], position: [0, 0.05, 0.08], glow: ['#ffc21c', 10000] }));
       // (Leaning back, the way the wind blows them.)
       g.rotation.x = -1.0;
       this.fire.add(g);

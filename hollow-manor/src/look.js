@@ -7,16 +7,20 @@ export const PROMPT_DOOR = 'style: Cinematic realistic gothic horror film still 
 export const SKY = '#070a12';
 export const SKY_WORDS = 'black night sky with pale moon behind clouds';
 
-// A fixed exposure: the dark stays dark, and only what a candle reaches shows.
-export const EXPOSURE = { ev: 0.5, strength: 0, shadowContrast: 1.1, highlightContrast: 0.7, localShadows: 1, localHighlights: 0.2 };
+// A fixed exposure, in EV100 (each step up halves the brightness): the dark
+// stays dark, and only what a candle reaches shows.
+export const EXPOSURE = { ev: -1.3, shadowContrast: 1.1, highlightContrast: 0.5, localShadowsEv: 0, localHighlightsEv: 6 };
 
-// The light: faint cold moonlight through the windows (a hundredth of a
-// daylight sun), and candles. Intensities are each light's full strength.
-export const MOON = ['#9fb6ff', 0.035];
-export const CANDLE = ['#ffa04a', 1.2];     // the candle in your hand
-export const STICK = ['#ffa04a', 0.45];     // each candle on a candelabra or over the doors
-export const ROOM = ['#ff8a30', 2.5];         // the warm room behind the door that opens at the end
-export const GHOST_CHILL = ['#8aa4e0', 0.15]; // a faint cold light that comes with the ghost
+// The light, in real units: faint cold moonlight through the windows (lux,
+// a full moon's), and candles (candela, a candle about 1). Each candle's
+// PointLight sits inside its flame, which hides the light's glowing ball.
+// Intensities are each light's full strength.
+export const MOON = ['#9fb6ff', 0.1];
+export const CANDLE = ['#ffa04a', 2];         // the candle in your hand (with its flame's own light, about 3 candela)
+export const STICK = ['#ffa04a', 0.3];        // each candle on a candelabra or over the doors (with its flame's, about 1.3)
+export const ROOM = ['#ff8a30', 6];           // the oil lamp in the warm room behind the door that opens at the end
+export const GHOST_CHILL = ['#8aa4e0', 0.37]; // a faint cold light that comes with the ghost
+export const LIGHT_RADIUS = 0.012;            // m: a candle's PointLight ball, inside its flame
 
 // Everyday colours, [colour, words]: the light makes the dark.
 export const OAK = ['#6a4a32', 'old dark oak floorboards, dusty and scuffed'];
@@ -35,8 +39,10 @@ export const DOUBLE_DOOR = 'grand tall gothic oak double doors with iron studs';
 export const BACK_ROOM = ['#5a3e28', 'bare empty room beyond the door'];
 export const DOOR_LIGHT = '#ffb24a';     // the faint light under and between the shut double doors
 export const ROOM_GLOW = '#ff8c3a';      // the walls of the warm room behind the door that opens at the end
+export const ROOM_GLOW_NITS = 0.5;       // how bright they glow (nits)
 
 export const FLAME = '#ffa838';
+export const FLAME_NITS = 400;   // a flame's glow: at 5 × 11 cm, about a candle's light of its own
 export const FLAME_WORDS = 'small bright orange candle flames';
 export const HELD_FLAME_WORDS = 'small bright orange candle flame';
 export const IRON = '#2e2a26';

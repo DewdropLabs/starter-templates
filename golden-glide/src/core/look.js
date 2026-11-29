@@ -2,7 +2,7 @@
 // description (userData.description).
 //
 //   const rock = mesh(new THREE.BoxGeometry(1, 1, 1), '#8a8a8a', 'rough grey granite rock', { position: [0, 0.5, 0] });
-//   const lamp = mesh(geo, '#000000', 'small bright lamp flame', { glow: ['#ffb347', 6] });   // glows, and lights what's near it
+//   const lamp = mesh(geo, '#000000', 'small bright lamp flame', { glow: ['#ffb347', 10000] });   // glows (10,000 nits, a flame's), and lights what's near it
 //   const tree = group('big round leafy tree');   // its description covers every mesh under it that has none
 import * as THREE from 'three';
 
@@ -13,7 +13,7 @@ const material = (color, roughness = 1, glow) => new THREE.MeshStandardMaterial(
 
 // A mesh with its own material (so its colour can change alone).
 // o: { position: [x, y, z], rotation: [x, y, z], scale: n | [x, y, z],
-//      roughness: 0 polished … 1 matte (the default), glow: [colour, intensity] }.
+//      roughness: 0 polished … 1 matte (the default), glow: [colour, brightness in nits] }.
 export function mesh(geometry, color, description, { position, rotation, scale, roughness, glow } = {}) {
   const m = new THREE.Mesh(geometry, material(color, roughness, glow));
   if (description !== undefined) m.userData.description = description;

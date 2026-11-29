@@ -56,29 +56,34 @@ near black, seen only through the windows.
 
 ## Light
 
-There's no sun. Everything you see, the candles light (`src/look.js` has
-each light's colour and strength):
+There's no sun. Everything you see, the candles light. Each light is as
+bright as its real counterpart (`src/look.js` has each light's colour and
+strength):
 
-- **Moonlight**: a faint cold blue `DirectionalLight` (`MOON`), about a
-  hundredth of a daylight sun, from the north-east, so it falls in through the
-  windows of the first hall's east wall and the long north wall, and nowhere
-  else.
-- **Your candle**: a warm `PointLight` just above the flame in your hand
-  (`CANDLE`), flickering with it. It moves with you, so the pool of light is
-  wherever you are.
+- **Moonlight**: a faint cold blue `DirectionalLight` (`MOON`), 0.1 lux, a
+  full moon's, from the north-east, so it falls in through the windows of the
+  first hall's east wall and the long north wall, and nowhere else.
+- **Your candle**: a glowing flame at 400 nits (`FLAME_NITS`: at its 5 × 11
+  cm, about a candle's light by itself) and a warm 2 candela `PointLight`
+  (`CANDLE`) inside it, flickering with it. It moves with you, so the pool of
+  light is wherever you are.
 - **The candelabras**: each candle is a glowing flame with a small warm
-  `PointLight` (`STICK`), dark until you light it. Each one you light also
-  lights a candle over the double doors.
-- **The door at the end**: the little room behind it has a lamp
-  (`ROOM`, a `PointLight`) and glowing walls; its light spills through the gap
-  and across the floor of the hall.
+  `PointLight` inside it (`STICK`, 0.3 candela), dark until you light it.
+  Each one you light also lights a candle over the double doors. A
+  `PointLight` shows as a small glowing ball (`userData.radius`); inside its
+  flame, the flame hides it.
+- **The door at the end**: the little room behind it has an oil lamp
+  (`ROOM`, a 6 candela `PointLight`) and walls glowing at half a nit; its light
+  spills through the gap and across the floor of the hall.
 - **The ghost** brings a faint cold light with it (`GHOST_CHILL`), low in
   front, which catches its face in the hood from below and fades with it.
+  Its `userData.radius` is 0, so no ball glows in the air in front of it.
 
-The exposure is fixed (`EXPOSURE`): `strength` 0, so it never brightens to
-show the dark, and `localShadows` 1, so most of the house stays unseen, with a
-low `highlightContrast` and `localHighlights` so the flames don't blow out.
-Raise `ev` to see more of the hall, lower it for less.
+The exposure is fixed (`EXPOSURE`), `ev` −1.3, so it never brightens to show
+the dark, with `localShadowsEv` 0, so most of the house stays unseen, and a
+low `highlightContrast` with `localHighlightsEv` 6, so the flames stay orange
+rather than blowing out to white. Lower `ev` to see more of the hall (each
+step down doubles the brightness), raise it for less.
 
 ## Colour
 
@@ -134,7 +139,7 @@ arms and hands are its parts: "face of the tall gaunt hooded wraith ...".
 1. **The prompt and the sky** (`PROMPT`, `SKY`, `SKY_WORDS` in `src/look.js`):
    the medium with its light, then the place, the hour and the camera.
 2. **The light** (`MOON`, `CANDLE`, `STICK`, `ROOM` and `EXPOSURE` in
-   `src/look.js`): a brighter candle or a higher `ev` shows more of the hall;
+   `src/look.js`): a brighter candle or a lower `ev` shows more of the hall;
    keep the moon faint, or the night goes.
 3. **The palette and the words** (the rest of `src/look.js`): everyday
    colours, with words that agree with them.

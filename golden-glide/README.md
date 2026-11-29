@@ -51,16 +51,21 @@ view from above and behind.
   comes from, as the lights have it.
 - **aerial view from above and behind**: the chase camera's angle.
 
-Background `#dbc79e`, a warm peach, described as *soft blue sky fading to
-glowing gold at horizon with low golden sun*. The gradient comes from the
-words.
+Background `#dbc79e`, a warm peach, at 4,500 nits (`SKY_NITS`: the colour
+times it, the brightness of an evening sky), described as *soft blue sky
+fading to glowing gold at horizon with low golden sun*. The gradient comes
+from the words.
 
 ## Light
 
 The low sun does the work (`Sun` in `game/course.js`, its settings
 `SUN_LIGHT` and `SKY_LIGHT` in `src/look.js`):
 
-- **The sun**: a `DirectionalLight`, warm `#ffb470` at 3, 15° above the
+Every light is as bright as its real counterpart, and the exposure is
+Dewdrop's own, which adapts to it.
+
+- **The sun**: a `DirectionalLight`, warm `#ffb470` at 30,000 lux, a low
+  evening sun's light, 15° above the
   horizon at the start and sinking to 12° as the glider touches down. It
   shines from the sunset's bearing, just left of straight ahead, so the view
   looks into it: tops and far faces catch gold, near sides are in shade, and
@@ -68,20 +73,22 @@ The low sun does the work (`Sun` in `game/course.js`, its settings
   from the side reads as a plain afternoon. Its `userData.angle` of 0.03
   softens the shadows' edges, as a hazy evening sun does.
 - **The sky**: a `HemisphereLight`, sky `#9cc8d4` and ground `#8aa486`, at
-  0.6, a fifth of the sun: the cool blue-green the shade takes.
-- **The sun in the sky**: a 260 m glowing disc 3.2 km off, kept at the same
+  2,000 nits, which leaves shade about a sixth as bright as a face lit by
+  the sun: the cool blue-green the shade takes.
+- **The sun in the sky**: a 260 m disc glowing `#ffb347` at 3,000 nits,
+  3.2 km off, kept at the same
   bearing from the camera (`Sun.frame`), sinking with the flight. It sits a
   few degrees below the light, low enough to show over the rings in the
   chase view, and it's what puts the sun inside the last ring at the climax.
 - **Clouds face away from the sun**, so the side the camera sees is in shade
-  and comes out storm grey. A faint warm glow (`#ffe8d0` at 2.4) keeps them
-  white cumulus. The far hills are pale `#c4c8b4` for the same reason: in
+  and comes out storm grey. A faint warm glow (`#ffe8d0` at 800 nits) keeps
+  them soft grey-violet cumulus with light edges. The far hills are pale `#c4c8b4` for the same reason: in
   shade, darker ones read as a dark band under the sky.
 - **Glow only where it counts**: a lined-up ring's cream stripes glow amber
-  `#e8891a` (a whole hoop glowing reads as a peach wash on the sky), and so
-  does a burst's ribbon for a moment; the cottage's window glows warm and
-  lights the sill and grass in front of it; and a battered glider's flames
-  glow.
+  `#e8891a` at up to 5,000 nits (a whole hoop glowing reads as a peach wash
+  on the sky), and so does a burst's ribbon for a moment; the cottage's
+  window glows warm at 8,000 nits and lights the sill and grass in front of
+  it; and a battered glider's flames glow at 10,000, a flame's brightness.
 
 ## Colour
 
@@ -157,9 +164,10 @@ helmet, jacket and yellow scarf*.
 
 ## Make it yours
 
-1. **The light** (`SUN_LIGHT` and `SKY_LIGHT` in `src/look.js`). Change the
-   hour here first: a higher, whiter sun and a brighter sky for midday; no
-   sun, a faint blue sky and glowing windows for night (then fix the
+1. **The light** (`SUN_LIGHT`, `SKY_LIGHT` and `SKY_NITS` in `src/look.js`).
+   Change the hour here first, in real units: a higher, whiter sun of about
+   100,000 lux and a sky of a few thousand nits for midday; no sun, a faint
+   blue sky under 0.01 nits and glowing windows for night (then fix the
    exposure, https://alpha.dewdrop.world/docs/lighting#a-fixed-exposure).
 2. **The prompt and the sky** (`PROMPT`, `SKY`, `SKY_WORDS` in
    `src/look.js`). Say the medium and the same light the lights give.

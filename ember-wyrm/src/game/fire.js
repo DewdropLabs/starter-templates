@@ -61,7 +61,7 @@ export class FireJet {
     const P = FIRE.red;
     this.stream = new Tongues(parent, 28, P.words.jet, 31, P);
     this.ground = new Tongues(parent, 9, P.words.ground, 32, P);
-    this.light = new THREE.PointLight(LIGHT.fire.color, 0, LIGHT.fire.distance);
+    this.light = new THREE.PointLight(LIGHT.fire.color, 0);
     parent.add(this.light);
     this.on = false;
     this.t = 0;
@@ -162,7 +162,7 @@ export class Torrent {
     this.burst = new Tongues(parent, 24, P.words.torrent, 42, P);
     const n = Torrent.ROWS.reduce((a, r) => a + r.n, 0);
     this.wall = new Tongues(parent, n, P.words.wall, 43, P);
-    this.light = new THREE.PointLight(LIGHT.ice.color, 0, LIGHT.ice.distance);
+    this.light = new THREE.PointLight(LIGHT.ice.color, 0);
     parent.add(this.light);
     let i = 0;
     for (const [ri, r] of Torrent.ROWS.entries()) for (let j = 0; j < r.n; j++) Object.assign(this.wall.items[i++], { row: ri, x: (j + 0.5) / r.n + (ri % 2 ? 0.5 / r.n : 0) - 0.5 });

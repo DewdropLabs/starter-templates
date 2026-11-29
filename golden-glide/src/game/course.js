@@ -22,7 +22,7 @@ const DOOMED = { within: 12, margin: 1.5 };  // m: a ring this close ahead, and 
 const SCRAP_CLEAR = { to: 9, from: 13 };  // m from the camera: a scrap shrinks away between these (a near scrap is a big flat slab across the sky)
 const RED = new THREE.Color('#c23a2a'), CREAM = new THREE.Color('#f4ecdc'), GOLD = new THREE.Color('#e8b040');
 const GLOW = new THREE.Color('#e8891a');
-const GLOW_INTENSITY = 1.5;   // a lined-up ring's cream stripes, and a burst's flash, glow amber up to this
+const GLOW_INTENSITY = 5000;   // nits: a lined-up ring's cream stripes, and a burst's flash, glow amber up to this
 
 const stripeGeos = (() => {
   const arc = (Math.PI * 2) / STRIPES;
@@ -237,7 +237,7 @@ export class Sun {
     this.light = new THREE.DirectionalLight(SUN_LIGHT.color, SUN_LIGHT.intensity);
     this.light.userData.angle = SUN_LIGHT.angle;
     root.add(this.light, this.light.target, skyLight());
-    this.disc = mesh(new THREE.CircleGeometry(1, 48), '#000000', 'huge glowing orange-gold setting sun', { scale: 260, glow: ['#ffb347', 4] });
+    this.disc = mesh(new THREE.CircleGeometry(1, 48), '#000000', 'huge glowing orange-gold setting sun', { scale: 260, glow: ['#ffb347', 3000] });
     root.add(this.disc);
   }
 

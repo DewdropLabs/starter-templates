@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { sfx } from '../core/audio.js';
 import { clamp, lerp, ease, angleTo } from '../core/util.js';
-import { PROMPT, SKY, SKY_WORDS, LIGHT, C } from '../look.js';
+import { PROMPT, SKY, SKY_NITS, SKY_WORDS, LIGHT, C } from '../look.js';
 import { buildArena, ROAM } from './arena.js';
 import { Dragon, BLUE } from './dragon.js';
 import { Brain, PASSIVE_KNOCK, FIRST_ATTACK, segDist } from './brain.js';
@@ -37,7 +37,7 @@ const BUTTONS = [{ label: 'Attack', code: 'KeyJ' }, { label: 'Roll', code: 'Spac
 // Builds the fight into `root`; end(color) is the hard cut to a new fight.
 export function create({ root, scene, camera, renderer, input, hud, end }) {
   renderer.prompt = PROMPT;
-  scene.background = new THREE.Color(SKY);
+  scene.background = new THREE.Color(SKY).multiplyScalar(SKY_NITS);
   renderer.backgroundDescription = SKY_WORDS;
   input.setButtons(BUTTONS);
 

@@ -61,22 +61,31 @@ corners.
 
 ## Light
 
+Every light is in real units, as dim as a night under the sea.
+
 - **The glass glows.** Every pane's colour is its `emissive` colour too, at
-  an `emissiveIntensity` of 0.85 (`GLASS` in `src/look.js`), so the forest
-  shines out of the dark and lights the floor and the turtle round it. The
-  deep blues (the floor, the rocks, the manta, the surface) glow at 0.6
+  an `emissiveIntensity` of 0.055 nits (`GLASS` in `src/look.js`), so the
+  forest shines out of the dark and lights the floor and the turtle round it.
+  The deep blues (the floor, the rocks, the manta, the surface) glow at 0.04
   (`DIM_GLASS`), enough to read as dark blue glass rather than grey stone;
-  the jellyfish at 1.6, so they stand out to catch. Brighter glass turns the
+  the jellyfish at 0.1, so they stand out to catch. Brighter glass turns the
   kelp pastel and the night into dusk.
-- **Little else.** A faint cool moonlight from overhead, a
+- **Little else.** Full moonlight from overhead, a 0.1 lux
   `DirectionalLight` from the moon in the surface with soft shadows
-  (`userData.angle` 0.05), and a faint `HemisphereLight` sky (`LIGHT`).
-- **The night stays dark**: the exposure is fixed (`renderer.exposure`,
-  `strength` 0), with deep shadows and soft highlights, so the glass glows
-  and the water round it stays night.
-- **The moon** is a round pane in the surface glowing at 6, which lights the
-  surface round it: the halo comes from that. Look up and it's a glowing
-  disc of glass in a ceiling of blue glass and lead.
+  (`userData.angle` 0.05), and a night sky, a `HemisphereLight` of 0.013
+  nits (`LIGHT`).
+- **The sea behind** is the background, `#0c2a6a` times 0.064
+  (`BACKGROUND_NITS`): a colour is a brightness in nits, so the background is
+  as dim as the glass round it, and whatever dissolves into it in the
+  distance fades to that.
+- **The night stays dark**: the exposure is fixed (`renderer.exposure`, `ev`
+  −4.5, in EV100), with deep shadows (`localShadowsEv` 0) and soft
+  highlights, so the glass glows and the water round it stays night. Lower
+  `ev` for a brighter night (each step down doubles the brightness), raise it
+  for a darker one.
+- **The moon** is a round pane in the surface glowing at 0.4 nits, which
+  lights the surface round it: the halo comes from that. Look up and it's a
+  glowing disc of glass in a ceiling of blue glass and lead.
 - **Lead** is dull dark metal, `#14102e` at roughness 0.55 and metalness 0.5
   (`LEAD`); glass is polished, roughness 0.2, so the moonlight catches it.
 

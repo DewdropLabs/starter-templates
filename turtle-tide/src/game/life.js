@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mesh, group } from '../core/look.js';
 import { rng, clamp, smoothstep, TAU } from '../core/util.js';
-import { C, W, GLASS, DIM_GLASS } from '../look.js';
+import { C, W, GLASS, DIM_GLASS, BRIGHT_GLASS } from '../look.js';
 import { Jelly } from './jelly.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _e = new THREE.Euler();
@@ -88,7 +88,7 @@ class Shards {
 
   set(color) {
     if (this.sets.has(color)) return this.sets.get(color);
-    const mesh = instanced(this.root, new THREE.OctahedronGeometry(1, 0).scale(1, 0.35, 0.7), glass(color, 2), this.n, W.shards);
+    const mesh = instanced(this.root, new THREE.OctahedronGeometry(1, 0).scale(1, 0.35, 0.7), glass(color, BRIGHT_GLASS), this.n, W.shards);
     const s = { mesh, next: 0, items: Array.from({ length: this.n }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), spin: new THREE.Vector3(), rot: new THREE.Euler(), life: 1, max: 1, size: 0 })) };
     this.sets.set(color, s);
     return s;
@@ -134,7 +134,7 @@ class Motes {
   constructor(root) {
     const r = rng(9);
     this.items = Array.from({ length: 70 }, () => ({ p: new THREE.Vector3(r.range(-1, 1) * BOX, r.range(-0.6, 1) * BOX * 0.6, r.range(-1, 1) * BOX), v: new THREE.Vector3(r.range(-0.15, 0.15), r.range(0.02, 0.15), r.range(-0.15, 0.15)), s: r.range(0.03, 0.075), ph: r() * TAU }));
-    this.mesh = instanced(root, new THREE.SphereGeometry(1, 6, 5), glass(C.mote, 2), this.items.length, W.motes);
+    this.mesh = instanced(root, new THREE.SphereGeometry(1, 6, 5), glass(C.mote, BRIGHT_GLASS), this.items.length, W.motes);
   }
 
   frame(dt, t, eye) {

@@ -13,7 +13,7 @@ import { Tornado } from './tornado.js';
 import { Damage } from './damage.js';
 import { ChaseCam } from './chase-cam.js';
 import { WINDMILL } from './route.js';
-import { PROMPT, SKY, SKY_WORDS } from '../look.js';
+import { PROMPT, SKY, SKY_NITS, SKY_WORDS } from '../look.js';
 
 const WAVE_AFTER = 0.3;  // s after touchdown the pilot starts to wave
 const HOLD = 1.5;        // s the landing frame holds, once the glider has stopped, before the next flight
@@ -36,7 +36,7 @@ export const CONTROLS = { desktop: [['A D', 'Bank'], ['W S', 'Dive, climb']], to
 // Builds the flight into `root`; end() once the landing has played.
 export function create({ root, scene, camera: cam, renderer, input, hud, end }) {
   renderer.prompt = PROMPT;
-  scene.background = new THREE.Color(SKY);
+  scene.background = new THREE.Color(SKY).multiplyScalar(SKY_NITS);
   renderer.backgroundDescription = SKY_WORDS;
 
   const world = buildCountryside(root);
