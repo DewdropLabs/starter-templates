@@ -57,7 +57,9 @@ clouds are meshes: stacked white spheres 420–520 m out.
 ## Light
 
 Every light is as bright as its real counterpart, and the exposure is
-Dewdrop's own, which adapts to it. `LIGHT` and `addLights()` in
+Dewdrop's own, which adapts to it. `renderer.physicalLights = true` in `game/index.js` is what makes these
+numbers real units; without it they are three.js's own, about a hundred
+times brighter. `LIGHT` and `addLights()` in
 `src/look.js`, the
 [Knitted wool](https://alpha.dewdrop.world/docs/recipes#knitted-wool) recipe:
 

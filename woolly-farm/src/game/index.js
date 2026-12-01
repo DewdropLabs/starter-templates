@@ -78,6 +78,8 @@ export const CONTROLS = { desktop: [['W A S D', 'Move'], ['Click E', 'Work a plo
 // Builds the farm into `root`; end() once the pumpkin has landed.
 export function create({ root, scene, camera, renderer, input, hud, end }) {
   renderer.prompt = PROMPT;
+  // The lights, the glows and the sky's color are in real units (lux, candela, nits), not three.js's own.
+  renderer.physicalLights = true;
   scene.background = new THREE.Color(C.sky).multiplyScalar(SKY_NITS);
   renderer.backgroundDescription = SKY_WORDS;
   addLights(root);

@@ -61,7 +61,9 @@ corners.
 
 ## Light
 
-Every light is in real units, as dim as a night under the sea.
+Every light is in real units, as dim as a night under the sea. `renderer.physicalLights = true` in `game/index.js` is what makes these
+numbers real units; without it they are three.js's own, about a hundred
+times brighter.
 
 - **The glass glows.** Every pane's colour is its `emissive` colour too, at
   an `emissiveIntensity` of 0.055 nits (`GLASS` in `src/look.js`), so the
@@ -79,7 +81,7 @@ Every light is in real units, as dim as a night under the sea.
   as dim as the glass round it, and whatever dissolves into it in the
   distance fades to that.
 - **The night stays dark**: the exposure is fixed (`renderer.exposure`, `ev`
-  −4.5, in EV100), with deep shadows (`localShadowsEv` 0) and soft
+  −4.5, in EV100), with deep shadows (`shadowLift` 0) and soft
   highlights, so the glass glows and the water round it stays night. Lower
   `ev` for a brighter night (each step down doubles the brightness), raise it
   for a darker one.

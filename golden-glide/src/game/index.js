@@ -36,6 +36,8 @@ export const CONTROLS = { desktop: [['A D', 'Bank'], ['W S', 'Dive, climb']], to
 // Builds the flight into `root`; end() once the landing has played.
 export function create({ root, scene, camera: cam, renderer, input, hud, end }) {
   renderer.prompt = PROMPT;
+  // The lights, the glows and the sky's color are in real units (lux, candela, nits), not three.js's own.
+  renderer.physicalLights = true;
   scene.background = new THREE.Color(SKY).multiplyScalar(SKY_NITS);
   renderer.backgroundDescription = SKY_WORDS;
 

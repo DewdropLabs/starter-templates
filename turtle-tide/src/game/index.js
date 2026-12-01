@@ -34,6 +34,8 @@ document.body.appendChild(Object.assign(document.createElement('div'), { style: 
 // Builds the swim into `root`; end() starts a new one.
 export function create({ root, scene, camera, renderer, input, hud, end }) {
   renderer.prompt = PROMPT;
+  // The lights, the glows and the sky's color are in real units (lux, candela, nits), not three.js's own.
+  renderer.physicalLights = true;
   scene.background = new THREE.Color(BACKGROUND).multiplyScalar(BACKGROUND_NITS);
   renderer.backgroundDescription = BACKGROUND_WORDS;
   // A faint sky (the moonlight is the surface's: garden.js), and the night kept dark.

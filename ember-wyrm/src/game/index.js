@@ -37,6 +37,8 @@ const BUTTONS = [{ label: 'Attack', code: 'KeyJ' }, { label: 'Roll', code: 'Spac
 // Builds the fight into `root`; end(color) is the hard cut to a new fight.
 export function create({ root, scene, camera, renderer, input, hud, end }) {
   renderer.prompt = PROMPT;
+  // The lights, the glows and the sky's color are in real units (lux, candela, nits), not three.js's own.
+  renderer.physicalLights = true;
   scene.background = new THREE.Color(SKY).multiplyScalar(SKY_NITS);
   renderer.backgroundDescription = SKY_WORDS;
   input.setButtons(BUTTONS);

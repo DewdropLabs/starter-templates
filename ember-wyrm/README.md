@@ -60,7 +60,9 @@ cones 260–420 m out.
 
 Set in `LIGHT` in `src/look.js`, added in `game/index.js`. Every light is as
 bright as its real counterpart, and the exposure is Dewdrop's own, which
-adapts to it.
+adapts to it. `renderer.physicalLights = true` in `game/index.js` is what makes these
+numbers real units; without it they are three.js's own, about a hundred
+times brighter.
 
 - **A warm, low sun** (`#ffb36e` at 20,000 lux, a `DirectionalLight` about
   17° up) from over the knight's left shoulder where he starts, so the

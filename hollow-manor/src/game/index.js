@@ -66,6 +66,8 @@ const LIGHT_BUTTON = [{ label: 'Light', code: 'KeyE' }];
 export function create(game) {
   const { root, scene, camera, renderer, input, hud } = game;
   renderer.prompt = PROMPT;
+  // The lights, the glows and the sky's color are in real units (lux, candela, nits), not three.js's own.
+  renderer.physicalLights = true;
   scene.background = new THREE.Color(SKY);
   renderer.backgroundDescription = SKY_WORDS;
   renderer.exposure = EXPOSURE;
