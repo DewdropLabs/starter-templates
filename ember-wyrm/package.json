@@ -10,8 +10,8 @@
     "three": "0.185.1"
   },
   "devDependencies": {
-    "dewctl": "^0.14.0",
-    "dewdrop-sdk": "^0.13.0",
+    "dewctl": "^0.15.0",
+    "dewdrop-sdk": "^0.14.0",
     "vite": "^8"
   }
 }
