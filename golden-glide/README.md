@@ -62,7 +62,9 @@ The low sun does the work (`Sun` in `game/course.js`, its settings
 `SUN_LIGHT` and `SKY_LIGHT` in `src/look.js`):
 
 Every light is as bright as its real counterpart, and the exposure is
-Dewdrop's own, which adapts to it.
+Dewdrop's own, which adapts to it. `renderer.physicalLights = true` in `game/index.js` is what makes these
+numbers real units; without it they are three.js's own, about a hundred
+times brighter.
 
 - **The sun**: a `DirectionalLight`, warm `#ffb470` at 30,000 lux, a low
   evening sun's light, 15° above the

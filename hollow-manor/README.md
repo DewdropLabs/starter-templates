@@ -58,7 +58,9 @@ near black, seen only through the windows.
 
 There's no sun. Everything you see, the candles light. Each light is as
 bright as its real counterpart (`src/look.js` has each light's colour and
-strength):
+strength). `renderer.physicalLights = true` in `game/index.js` is what makes these
+numbers real units; without it they are three.js's own, about a hundred
+times brighter.
 
 - **Moonlight**: a faint cold blue `DirectionalLight` (`MOON`), 0.1 lux, a
   full moon's, from the north-east, so it falls in through the windows of the
@@ -80,8 +82,8 @@ strength):
   Its `userData.radius` is 0, so no ball glows in the air in front of it.
 
 The exposure is fixed (`EXPOSURE`), `ev` −1.3, so it never brightens to show
-the dark, with `localShadowsEv` 0, so most of the house stays unseen, and a
-low `highlightContrast` with `localHighlightsEv` 6, so the flames stay orange
+the dark, with `shadowLift` 0, so most of the house stays unseen, and a
+low `contrast` with `highlightCompression` 1, so the flames stay orange
 rather than blowing out to white. Lower `ev` to see more of the hall (each
 step down doubles the brightness), raise it for less.
 

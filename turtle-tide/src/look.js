@@ -12,7 +12,7 @@ export const VIGNETTE = 'radial-gradient(ellipse 72% 74% at 50% 52%, rgba(0,0,0,
 export const LIGHT = {
   moon: { color: '#a8dcff', intensity: 0.1, angle: 0.05, glow: 0.4 },   // glow: the moon's own pane, in the surface (nits)
   sky: { color: '#3a64c8', ground: '#0e1c44', intensity: 0.013 },
-  exposure: { ev: -4.5, shadowContrast: 1.1, highlightContrast: 0.7, localShadowsEv: 0, localHighlightsEv: 2 },
+  exposure: { ev: -4.5, contrast: 0.9, shadowLift: 0, highlightCompression: 0.33 },
 };
 
 // Glass glows in its own colour (`glow`: its emissiveIntensity, in nits),

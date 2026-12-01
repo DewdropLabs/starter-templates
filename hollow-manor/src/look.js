@@ -9,7 +9,7 @@ export const SKY_WORDS = 'black night sky with pale moon behind clouds';
 
 // A fixed exposure, in EV100 (each step up halves the brightness): the dark
 // stays dark, and only what a candle reaches shows.
-export const EXPOSURE = { ev: -1.3, shadowContrast: 1.1, highlightContrast: 0.5, localShadowsEv: 0, localHighlightsEv: 6 };
+export const EXPOSURE = { ev: -1.3, contrast: 0.8, shadowLift: 0, highlightCompression: 1 };
 
 // The light, in real units: faint cold moonlight through the windows (lux,
 // a full moon's), and candles (candela, a candle about 1). Each candle's
